@@ -1,0 +1,147 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1.3px, transparent 1.3px);
+  background-size: 22px 22px;
+  margin: 0;
+  padding: 35px 20px;
+  color: #1e293b;
+}
+
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 2rem;
+  margin: 0 0 6px 0;
+  color: #0f172a;
+}
+
+.quote {
+  color: #475569;
+  font-style: italic;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 10px 14px;
+  border-left: 4px solid #2563eb;
+  border-radius: 6px;
+  margin-bottom: 24px;
+}
+
+.note-form {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+  margin-bottom: 30px;
+}
+
+input, textarea, select, button {
+  width: 100%;
+  padding: 11px 12px;
+  margin: 6px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.note-card {
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.note-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.12);
+}
+
+.note-card h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.15rem;
+  color: #0f172a;
+}
+
+.note-card p {
+  margin: 0 0 18px 0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  color: #1e293b;
+}
+
+.note-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 10px;
+}
+
+.note-footer small {
+  color: #475569;
+  font-weight: 500;
+}
+
+.delete-form {
+  margin: 0;
+}
+
+.delete-btn {
+  width: auto;
+  padding: 5px 12px;
+  background-color: #ef4444;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.delete-btn:hover {
+  background-color: #dc2626;
+}
+
+/* Pastel Sticky Note Colors */
+.yellow { background-color: #fef08a; }
+.blue   { background-color: #bae6fd; }
+.green  { background-color: #bbf7d0; }
+.pink   { background-color: #fbcfe8; }

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Notes App</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>My Notes</h1>
+      <p class="quote"><%= quote %></p>
+
+      <form action="/add" method="POST" class="note-form">
+        <input type="text" name="title" placeholder="Note Title" required />
+        <textarea name="content" rows="3" placeholder="Write your note..." required></textarea>
+        <div class="form-row">
+          <select name="color">
+            <option value="yellow">Yellow Note</option>
+            <option value="blue">Blue Note</option>
+            <option value="green">Green Note</option>
+            <option value="pink">Pink Note</option>
+          </select>
+          <button type="submit">Save Note</button>
+        </div>
+      </form>
+
+      <div class="notes-grid">
+        <% notes.forEach((note) => { %>
+          <div class="note-card <%= note.color %>">
+            <h3><%= note.title %></h3>
+            <p><%= note.content %></p>
+            <div class="note-footer">
+              <small><%= new Date(note.created_at).toLocaleDateString() %></small>
+              <form action="/delete/<%= note.id %>" method="POST" class="delete-form">
+                <button type="submit" class="delete-btn">Delete</button>
+              </form>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </body>
+</html>
