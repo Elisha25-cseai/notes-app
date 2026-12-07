@@ -3,18 +3,25 @@ import pg from "pg";
 import axios from "axios";
 
 const app = express();
+const PORT = process.env.PORT || 3000;
+
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static("public"));
 app.set("view engine", "ejs");
 
 // PostgreSQL Connection using pg.Client()
-const db = new pg.Client({
-  user: "postgres",
-  password: "123456",
-  host: "localhost",
-  port: 5432,
-  database: "notes_app",
-});
+const db = process.env.DATABASE_URL
+  ? new pg.Client({
+      connectionString: process.env.DATABASE_URL,
+      ssl: { rejectUnauthorized: false },
+    })
+  : new pg.Client({
+      user: "postgres",
+      password: "123456",
+      host: "localhost",
+      port: 5432,
+      database: "notes_app",
+    });
 
 db.connect()
   .then(() => console.log("Connected to PostgreSQL"))
@@ -35,6 +42,7 @@ app.get("/", async (req, res) => {
 
     res.render("index.ejs", { notes: result.rows, quote });
   } catch (err) {
+    console.error("Database error:", err.message);
     res.status(500).send("Database error");
   }
 });
@@ -49,6 +57,7 @@ app.post("/add", async (req, res) => {
     );
     res.redirect("/");
   } catch (err) {
+    console.error("Insert error:", err.message);
     res.status(500).send("Failed to save note");
   }
 });
@@ -59,10 +68,11 @@ app.post("/delete/:id", async (req, res) => {
     await db.query("DELETE FROM notes WHERE id = $1", [req.params.id]);
     res.redirect("/");
   } catch (err) {
+    console.error("Delete error:", err.message);
     res.status(500).send("Failed to delete note");
   }
 });
 
-app.listen(3000, () => {
-  console.log("Notes App running on http://localhost:3000");
+app.listen(PORT, () => {
+  console.log(`Notes App running on port ${PORT}`);
 });
